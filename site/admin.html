@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders admin | Performance Covers Australia</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="mark">PC</span><span class="name">Admin</span></a>
+      <nav class="nav">
+        <span id="who" class="muted hide-sm"></span>
+        <button id="logout" class="btn secondary small hidden" type="button">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-wrap">
+    <div id="setup-warning" class="notice warn hidden">This page isn't connected to Supabase yet. Fill in <code>js/config.js</code> first (see the setup guide).</div>
+
+    <!-- Login -->
+    <section id="login-view" class="hidden" style="max-width:440px;padding:24px 0">
+      <h1 style="font-size:2.4rem">Log in</h1>
+      <p class="muted">Enter your email and we'll send you a login link. No password needed.</p>
+      <form id="login-form">
+        <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" required autocomplete="email"></div>
+        <button class="btn block" type="submit">Email me a login link</button>
+      </form>
+      <div id="login-msg" class="notice hidden" style="margin-top:16px"></div>
+    </section>
+
+    <!-- Not an admin -->
+    <section id="denied-view" class="hidden" style="max-width:520px;padding:24px 0">
+      <div class="notice error">You're logged in, but this email isn't on the admin list. Log out and use the business email.</div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dash-view" class="hidden" style="padding:0">
+      <div class="toolbar">
+        <div class="tabs" id="view-tabs">
+          <button type="button" data-view="orders" class="active">Orders</button>
+          <button type="button" data-view="prices">Prices</button>
+        </div>
+        <button id="refresh" class="btn secondary small" type="button">Refresh</button>
+      </div>
+
+      <div id="orders-panel">
+        <div class="tabs" id="status-tabs" style="margin-bottom:16px">
+          <button type="button" data-status="active" class="active">To do</button>
+          <button type="button" data-status="paid">New (paid)</button>
+          <button type="button" data-status="in_production">Making</button>
+          <button type="button" data-status="shipped">Shipped</button>
+          <button type="button" data-status="awaiting_payment">Unpaid</button>
+          <button type="button" data-status="all">All</button>
+        </div>
+        <p class="hint" style="margin-top:-8px">"Unpaid" means the customer started an order but didn't finish paying. Don't make these.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Car</th><th>Cover</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody id="orders-body"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="prices-panel" class="hidden">
+        <p class="muted">Change a price, then click <strong>Save prices</strong>. New prices apply to new orders straight away. Untick "Show" to hide a size from customers.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Size</th><th>Example cars</th><th>Indoor ($)</th><th>Outdoor ($)</th><th>Show</th></tr></thead>
+            <tbody id="prices-body"></tbody>
+          </table>
+        </div>
+        <div id="prices-msg" class="notice hidden" style="margin-top:16px"></div>
+        <p style="margin-top:16px"><button id="save-prices" class="btn" type="button">Save prices</button></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

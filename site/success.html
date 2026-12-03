@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order received | Performance Covers Australia</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="mark">PC</span><span class="name">Performance Covers</span></a>
+    </div>
+  </header>
+  <main class="container" style="max-width:680px;padding:72px 16px">
+    <h1>Thank you!</h1>
+    <p style="font-size:1.15rem">Your payment went through and your order <strong id="order-no"></strong> has been received.</p>
+    <p class="muted">We've emailed you a confirmation. Every cover is made to order in Adelaide, and we'll be in touch if we have any questions about your car or logo.</p>
+    <p class="muted">Questions? Email <a href="mailto:perfromanceproductsaus@gmail.com">perfromanceproductsaus@gmail.com</a> and quote your order number.</p>
+    <p style="margin-top:32px"><a class="btn" href="index.html">Back to home</a></p>
+  </main>
+  <script>
+    const n = new URLSearchParams(location.search).get("order") || "";
+    document.getElementById("order-no").textContent = /^PCA-\d+$/.test(n) ? n : "";
+    try { sessionStorage.removeItem("pca-order-draft"); } catch (_) {}
+  </script>
+</body>
+</html>

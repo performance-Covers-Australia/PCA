@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order your cover | Performance Covers Australia</title>
+  <meta name="description" content="Order a custom-fit indoor or outdoor car cover with your logo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="mark">PC</span><span class="name">Performance Covers</span></a>
+      <nav class="nav"><a href="index.html">← Back to home</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="order-form" class="order-layout" novalidate>
+      <div>
+        <h1 style="font-size:clamp(2rem,5vw,3rem)">Design your cover</h1>
+        <div id="setup-warning" class="notice warn hidden">The shop isn't connected to its database yet, so orders can't be placed. (This message is only shown until setup is finished.)</div>
+        <div id="cancelled-msg" class="notice hidden">Your payment was cancelled and you haven't been charged. Your details are still below, so you can try again whenever you're ready.</div>
+
+        <div class="form-section">
+          <h2><span class="n">1</span>Your car</h2>
+          <div class="row">
+            <div class="field"><label for="car_make">Make</label><input id="car_make" name="car_make" type="text" placeholder="e.g. Ford" maxlength="60" required autocomplete="off"></div>
+            <div class="field"><label for="car_model">Model</label><input id="car_model" name="car_model" type="text" placeholder="e.g. Mustang GT" maxlength="80" required autocomplete="off"></div>
+            <div class="field"><label for="car_year">Year</label><input id="car_year" name="car_year" type="text" inputmode="numeric" placeholder="e.g. 2019" maxlength="4" required autocomplete="off"></div>
+          </div>
+          <label>Car size</label>
+          <div id="sizes" class="choice-grid"><p class="muted">Loading sizes…</p></div>
+          <p class="hint">Not sure? Pick the closest size and add a note at the end. We check every order for fit before making it.</p>
+        </div>
+
+        <div class="form-section">
+          <h2><span class="n">2</span>Indoor or outdoor</h2>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="cover_type" value="indoor" required><span class="box"><strong>Indoor</strong><small>Soft and breathable. For garages and showrooms.</small><span class="p" data-type-price="indoor"></span></span></label>
+            <label class="choice"><input type="radio" name="cover_type" value="outdoor"><span class="box"><strong>Outdoor</strong><small>UV and water resistant. Built for the Aussie sun.</small><span class="p" data-type-price="outdoor"></span></span></label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2><span class="n">3</span>Your logo <span class="muted" style="font-size:1rem;text-transform:none;font-family:var(--font-body)">(optional)</span></h2>
+          <label class="dropzone" id="dropzone" for="logo">
+            <strong>Click to upload your logo</strong> or drag it here
+            <div class="hint">PNG, JPG, WEBP or PDF, up to <span id="max-mb"></span> MB. Got a vector file (AI, EPS, SVG)? Email it to us after you order.</div>
+            <div id="logo-name" class="hint"></div>
+            <img id="logo-preview" class="preview hidden" alt="Your logo preview">
+          </label>
+          <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" class="hidden">
+          <button type="button" id="logo-remove" class="btn secondary small hidden" style="margin-top:8px">Remove logo</button>
+        </div>
+
+        <div class="form-section">
+          <h2><span class="n">4</span>Your details</h2>
+          <div class="row two">
+            <div class="field"><label for="customer_name">Full name</label><input id="customer_name" name="customer_name" type="text" maxlength="100" required autocomplete="name"></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="30" required autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="200" required autocomplete="email"><div class="hint">We'll send your order confirmation here.</div></div>
+          <div class="field"><label for="address_line1">Delivery address</label><input id="address_line1" name="address_line1" type="text" maxlength="150" required autocomplete="address-line1" placeholder="Street address"></div>
+          <div class="field"><input id="address_line2" name="address_line2" type="text" maxlength="150" autocomplete="address-line2" placeholder="Unit, building, etc. (optional)" aria-label="Address line 2"></div>
+          <div class="row">
+            <div class="field"><label for="suburb">Suburb</label><input id="suburb" name="suburb" type="text" maxlength="80" required autocomplete="address-level2"></div>
+            <div class="field"><label for="state">State</label>
+              <select id="state" name="state" required autocomplete="address-level1">
+                <option value="">Choose…</option>
+                <option>SA</option><option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option>
+              </select>
+            </div>
+            <div class="field"><label for="postcode">Postcode</label><input id="postcode" name="postcode" type="text" inputmode="numeric" maxlength="4" required autocomplete="postal-code"></div>
+          </div>
+          <div class="field"><label for="notes">Anything else we should know? <span class="muted">(optional)</span></label><textarea id="notes" name="notes" maxlength="1000" placeholder="e.g. body kit, rear spoiler, logo placement, colour preferences"></textarea></div>
+        </div>
+      </div>
+
+      <aside class="card summary">
+        <h3>Your order</h3>
+        <dl>
+          <dt>Car</dt><dd id="s-car">–</dd>
+          <dt>Size</dt><dd id="s-size">–</dd>
+          <dt>Cover</dt><dd id="s-type">–</dd>
+          <dt>Logo</dt><dd id="s-logo">None</dd>
+        </dl>
+        <div class="total"><span>Total</span><span id="s-total">–</span></div>
+        <div id="form-error" class="notice error hidden" role="alert"></div>
+        <button id="pay-btn" class="btn block" type="submit">Continue to secure payment</button>
+        <p class="hint" style="text-align:center;margin-top:10px">Price in AUD and includes GST. You'll pay securely with Stripe on the next page.</p>
+      </aside>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span id="year"></span> Performance Covers Australia · Adelaide, South Australia</div>
+      <div><a href="mailto:perfromanceproductsaus@gmail.com">perfromanceproductsaus@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>
